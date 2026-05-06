@@ -1,8 +1,17 @@
 import { Button } from '@/components/ui/Button/Button';
 import { useI18n } from '@/i18n/I18nContext';
+import { VitalStatsCard } from './VitalStatsCard/VitalStatsCard';
+import type { VitalRow } from './VitalStatsCard/VitalStatsCard.types';
 
 export function Hero(): JSX.Element {
   const { t } = useI18n();
+
+  const rows: readonly VitalRow[] = [
+    { label: t.vital.labelLocation, value: t.vital.locationValue },
+    { label: t.vital.labelExperience, value: t.vital.experienceValue },
+    { label: t.vital.labelEnglish, value: t.vital.englishValue },
+    { label: t.vital.labelStack, value: t.vital.stackValue },
+  ];
 
   return (
     <section
@@ -27,18 +36,9 @@ export function Hero(): JSX.Element {
           </div>
         </div>
 
-        <aside
-          className="md:col-span-5 rounded-lg border border-hairline bg-surface-card p-lg font-mono text-code text-body"
-          aria-hidden="true"
-        >
-          <pre className="whitespace-pre-wrap leading-snug">{`SELECT
-  fleet,
-  AVG(fuel_pct_of_load) AS pct
-FROM operations
-WHERE optimizer = 'on'
-GROUP BY fleet;
--- 33–40% → 22–27%`}</pre>
-        </aside>
+        <div className="md:col-span-5">
+          <VitalStatsCard name={t.vital.name} role={t.vital.role} rows={rows} />
+        </div>
       </div>
     </section>
   );

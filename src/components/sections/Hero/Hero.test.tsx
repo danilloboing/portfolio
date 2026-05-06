@@ -28,4 +28,14 @@ describe('Hero', () => {
     expect(resume).toBeDefined();
     expect(resume).toHaveAttribute('href', '/resume.pdf');
   });
+
+  it('should render the VitalStatsCard with the candidate name', () => {
+    renderHero();
+    expect(screen.getByText('Danillo Boing')).toBeInTheDocument();
+  });
+
+  it('should render the experience row in the vital stats card', () => {
+    renderHero();
+    expect(screen.getByText(/3\+ years|3\+ anos/i)).toBeInTheDocument();
+  });
 });
