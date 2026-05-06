@@ -1,13 +1,43 @@
+import { Footer } from '@/components/layout/Footer/Footer';
+import { TopNav } from '@/components/layout/TopNav/TopNav';
+import { Contact } from '@/components/sections/Contact/Contact';
+import { Experience } from '@/components/sections/Experience/Experience';
+import { Hero } from '@/components/sections/Hero/Hero';
+import { Projects } from '@/components/sections/Projects/Projects';
+import { Skills } from '@/components/sections/Skills/Skills';
+import { Stats } from '@/components/sections/Stats/Stats';
+import { I18nProvider, useI18n } from '@/i18n/I18nContext';
+import type { TopNavLink } from '@/components/layout/TopNav/TopNav.types';
+
+function Shell(): JSX.Element {
+  const { t } = useI18n();
+  const links: readonly TopNavLink[] = [
+    { href: '#experience', label: t.nav.experience },
+    { href: '#projects', label: t.nav.projects },
+    { href: '#skills', label: t.nav.skills },
+    { href: '#contact', label: t.nav.contact },
+  ];
+
+  return (
+    <>
+      <TopNav links={links} />
+      <main id="main" className="flex flex-col">
+        <Hero />
+        <Stats />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
 export function App(): JSX.Element {
   return (
-    <main id="main" className="min-h-dvh grid place-items-center bg-canvas text-ink p-section">
-      <div className="text-center space-y-md">
-        <h1 className="text-display-xl text-ink">Portfolio scaffold</h1>
-        <p className="text-body-md text-body">Tokens loaded from DESIGN.md.</p>
-        <button className="bg-primary text-on-primary text-button rounded-md px-lg py-sm">
-          Yellow CTA
-        </button>
-      </div>
-    </main>
+    <I18nProvider>
+      <Shell />
+    </I18nProvider>
   );
 }

@@ -33,7 +33,7 @@ export function ProjectCard({ project }: ProjectCardProps): JSX.Element {
         </aside>
       )}
 
-      <footer className="flex items-center justify-between flex-wrap gap-sm">
+      <div className="flex items-center justify-between flex-wrap gap-sm">
         <div className="flex flex-wrap gap-xs">
           {project.stack.map((tech) => (
             <Badge key={tech} variant="dark">
@@ -44,7 +44,7 @@ export function ProjectCard({ project }: ProjectCardProps): JSX.Element {
         <Badge variant="yellow" uppercase>
           {statusLabel}
         </Badge>
-      </footer>
+      </div>
     </Card>
   );
 }

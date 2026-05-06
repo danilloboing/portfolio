@@ -1,9 +1,19 @@
 import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
 import { App } from './App';
 
 describe('App', () => {
-  it('should render scaffold heading', () => {
+  it('should render every primary section landmark', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+    expect(screen.getByRole('navigation')).toBeInTheDocument();
+    expect(screen.getByRole('main')).toBeInTheDocument();
+    expect(screen.getByRole('contentinfo')).toBeInTheDocument();
+  });
+
+  it('should expose anchor sections expected by the nav', () => {
+    render(<App />);
+    for (const id of ['hero', 'experience', 'projects', 'skills', 'stats', 'contact']) {
+      expect(document.getElementById(id)).not.toBeNull();
+    }
   });
 });

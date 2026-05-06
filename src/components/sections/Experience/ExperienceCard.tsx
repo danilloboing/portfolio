@@ -34,13 +34,13 @@ export function ExperienceCard({ experience }: ExperienceCardProps): JSX.Element
         ))}
       </ul>
 
-      <footer className="flex flex-wrap gap-xs">
+      <div className="flex flex-wrap gap-xs">
         {experience.stack.map((tech) => (
           <Badge key={tech} variant="dark">
             {tech}
           </Badge>
         ))}
-      </footer>
+      </div>
     </Card>
   );
 }
