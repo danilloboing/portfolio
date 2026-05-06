@@ -61,3 +61,7 @@ export interface I18nContextValue {
   setLocale: (locale: Locale) => void;
   toggleLocale: () => void;
 }
+
+export interface I18nProviderProps {
+  children: import('react').ReactNode;
+}
