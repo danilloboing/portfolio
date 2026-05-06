@@ -10,9 +10,8 @@ export const pt: Translations = {
   },
   hero: {
     eyebrow: 'Engenheiro de Software · Backend / Fullstack',
-    title: 'Sistemas distribuídos para operações logísticas reais nos EUA.',
-    subtitle:
-      'Construo backends em NestJS, Node.js e TypeScript que movem milhões em frete todo mês — da arquitetura à produção.',
+    title: 'Backends sólidos para produtos que escalam.',
+    subtitle: 'Da arquitetura à produção, com foco em qualidade e escala.',
     ctaPrimary: 'Ver projetos',
     ctaSecondary: 'Baixar currículo',
   },
@@ -40,5 +39,23 @@ export const pt: Translations = {
   footer: {
     rights: 'Construído com React + Tailwind. Tokens inspirados na ClickHouse.',
     sourceCode: 'Código',
+    updated: 'Atualizado em mai/2026',
+  },
+  vital: {
+    name: 'Danillo Boing',
+    role: 'Engenheiro de Software @ Billor',
+    labelLocation: 'Localização',
+    labelExperience: 'Experiência',
+    labelEnglish: 'Inglês',
+    labelStack: 'Stack',
+    locationValue: 'Joinville, SC, Brasil',
+    experienceValue: '3+ anos',
+    englishValue: 'B2 Upper-Intermediate',
+    stackValue: 'NestJS · Node.js · TypeScript · PostgreSQL',
+  },
+  projectNarrative: {
+    problem: 'Problema',
+    solution: 'Solução',
+    outcome: 'Resultado',
   },
 };

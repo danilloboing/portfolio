@@ -10,9 +10,8 @@ export const en: Translations = {
   },
   hero: {
     eyebrow: 'Software Engineer · Backend / Fullstack',
-    title: 'Distributed systems for real US logistics ops.',
-    subtitle:
-      'I ship NestJS, Node.js, and TypeScript backends that move millions in freight every month — from architecture to production.',
+    title: 'Solid backends for products that scale.',
+    subtitle: 'From architecture to production, with focus on quality and scale.',
     ctaPrimary: 'See projects',
     ctaSecondary: 'Download resume',
   },
@@ -40,5 +39,23 @@ export const en: Translations = {
   footer: {
     rights: 'Built with React + Tailwind. Tokens from ClickHouse-inspired design.',
     sourceCode: 'Source',
+    updated: 'Updated May 2026',
+  },
+  vital: {
+    name: 'Danillo Boing',
+    role: 'Software Engineer @ Billor',
+    labelLocation: 'Location',
+    labelExperience: 'Experience',
+    labelEnglish: 'English',
+    labelStack: 'Stack',
+    locationValue: 'Joinville, SC, Brazil',
+    experienceValue: '3+ years',
+    englishValue: 'B2 Upper-Intermediate',
+    stackValue: 'NestJS · Node.js · TypeScript · PostgreSQL',
+  },
+  projectNarrative: {
+    problem: 'Problem',
+    solution: 'Solution',
+    outcome: 'Outcome',
   },
 };

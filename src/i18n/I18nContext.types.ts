@@ -39,6 +39,26 @@ export interface MetaTranslations {
 export interface FooterTranslations {
   rights: string;
   sourceCode: string;
+  updated: string;
+}
+
+export interface VitalStatsTranslations {
+  name: string;
+  role: string;
+  labelLocation: string;
+  labelExperience: string;
+  labelEnglish: string;
+  labelStack: string;
+  locationValue: string;
+  experienceValue: string;
+  englishValue: string;
+  stackValue: string;
+}
+
+export interface ProjectNarrativeTranslations {
+  problem: string;
+  solution: string;
+  outcome: string;
 }
 
 export interface Translations {
@@ -53,6 +73,8 @@ export interface Translations {
   };
   meta: MetaTranslations;
   footer: FooterTranslations;
+  vital: VitalStatsTranslations;
+  projectNarrative: ProjectNarrativeTranslations;
 }
 
 export interface I18nContextValue {
