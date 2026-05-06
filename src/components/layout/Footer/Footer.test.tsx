@@ -22,4 +22,13 @@ describe('Footer', () => {
     );
     expect(screen.getByRole('link', { name: /source|código/i })).toBeInTheDocument();
   });
+
+  it('should render the updated label', () => {
+    render(
+      <I18nProvider>
+        <Footer />
+      </I18nProvider>
+    );
+    expect(screen.getByText(/updated|atualizado/i)).toBeInTheDocument();
+  });
 });

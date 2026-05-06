@@ -1,5 +1,6 @@
 import { useI18n } from '@/i18n/I18nContext';
 
+// TODO: confirm real GitHub handle before deploy
 const SOURCE_HREF = 'https://github.com/danilloboing/portfolio';
 
 export function Footer(): JSX.Element {
@@ -9,7 +10,7 @@ export function Footer(): JSX.Element {
     <footer className="bg-canvas border-t border-hairline px-lg py-xl">
       <div className="mx-auto max-w-content flex flex-col md:flex-row items-start md:items-center justify-between gap-sm">
         <p className="text-body-sm text-muted">
-          © {year} Danillo Boing. {t.footer.rights}
+          © {year} Danillo Boing · {t.footer.rights} · {t.footer.updated}
         </p>
         <a
           href={SOURCE_HREF}
