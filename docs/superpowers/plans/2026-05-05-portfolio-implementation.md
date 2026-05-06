@@ -9,10 +9,12 @@
 **Tech Stack:** Vite 5, React 18, TypeScript 5, Tailwind 3, Vitest 1, React Testing Library, ESLint flat config, Prettier, `@fontsource-variable/inter`, `@fontsource/jetbrains-mono`.
 
 **Reference docs:**
+
 - Spec: `docs/superpowers/specs/2026-05-05-portfolio-design.md`
 - Design tokens: `DESIGN.md` (colors, typography, spacing, components)
 
 **File structure recap (key files):**
+
 - `index.html`, `vite.config.ts`, `tailwind.config.ts`, `postcss.config.js`, `tsconfig.json`, `eslint.config.js`, `.prettierrc.json`, `vercel.json`, `package.json`, `vitest.config.ts`
 - `src/main.tsx`, `src/App.tsx`, `src/styles/tokens.css`
 - `src/i18n/{I18nContext.tsx, I18nContext.types.ts, pt.ts, en.ts}`
@@ -24,6 +26,7 @@
 - `src/components/sections/{Hero,Stats,Experience,Projects,Skills,Contact}/...`
 
 **Conventions:**
+
 - Type/interface declarations always live in `<Name>.types.ts` next to source. No inline types in `.tsx`.
 - One export per file (where reasonable for components).
 - Tailwind utilities use tokens defined in `tailwind.config.ts`. No raw hex in JSX.
@@ -34,6 +37,7 @@
 ## Task 1: Bootstrap Vite + React + TypeScript
 
 **Files:**
+
 - Create: `package.json`, `tsconfig.json`, `tsconfig.node.json`, `vite.config.ts`, `index.html`, `src/main.tsx`, `src/App.tsx`, `.gitignore`
 
 - [ ] **Step 1: Initialize Vite project (manual scaffold to avoid extra defaults)**
@@ -96,7 +100,13 @@ npm install -D vite@^5.4.0 @vitejs/plugin-react@^4.3.0 typescript@^5.5.0 @types/
     "strict": true,
     "skipLibCheck": true
   },
-  "include": ["vite.config.ts", "vitest.config.ts", "tailwind.config.ts", "postcss.config.js", "eslint.config.js"]
+  "include": [
+    "vite.config.ts",
+    "vitest.config.ts",
+    "tailwind.config.ts",
+    "postcss.config.js",
+    "eslint.config.js"
+  ]
 }
 ```
 
@@ -126,10 +136,17 @@ export default defineConfig({
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0a0a" />
     <title>Danillo Boing — Software Engineer</title>
-    <meta name="description" content="Software Engineer focused on backend (NestJS, Node.js, TypeScript). Distributed systems, real US logistics operations." />
+    <meta
+      name="description"
+      content="Software Engineer focused on backend (NestJS, Node.js, TypeScript). Distributed systems, real US logistics operations."
+    />
   </head>
   <body class="bg-canvas text-ink antialiased">
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-primary focus:text-canvas focus:px-3 focus:py-2 focus:rounded-md">Skip to content</a>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-primary focus:text-canvas focus:px-3 focus:py-2 focus:rounded-md"
+      >Skip to content</a
+    >
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
@@ -205,6 +222,7 @@ git commit -m "chore: bootstrap Vite + React + TypeScript scaffold"
 ## Task 2: Tailwind v3 + DESIGN.md tokens
 
 **Files:**
+
 - Create: `tailwind.config.ts`, `postcss.config.js`
 - Modify: `src/styles/tokens.css`, `package.json` (deps)
 
@@ -270,25 +288,36 @@ const config: Config = {
         error: '#ef4444',
       },
       fontFamily: {
-        sans: ['"Inter Variable"', 'Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        sans: [
+          '"Inter Variable"',
+          'Inter',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI"',
+          'Roboto',
+          'sans-serif',
+        ],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       fontSize: {
         'display-xl': ['72px', { lineHeight: '1.05', letterSpacing: '-2.5px', fontWeight: '700' }],
-        'display-lg': ['56px', { lineHeight: '1.1',  letterSpacing: '-2px',   fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '1.1', letterSpacing: '-2px', fontWeight: '700' }],
         'display-md': ['40px', { lineHeight: '1.15', letterSpacing: '-1.5px', fontWeight: '700' }],
-        'display-sm': ['32px', { lineHeight: '1.2',  letterSpacing: '-1px',   fontWeight: '700' }],
-        'title-lg':   ['24px', { lineHeight: '1.3',  letterSpacing: '-0.3px', fontWeight: '700' }],
-        'title-md':   ['18px', { lineHeight: '1.4',  letterSpacing: '0',      fontWeight: '600' }],
-        'title-sm':   ['16px', { lineHeight: '1.4',  letterSpacing: '0',      fontWeight: '600' }],
-        'stat':       ['56px', { lineHeight: '1.0',  letterSpacing: '-1.5px', fontWeight: '700' }],
-        'body-md':    ['16px', { lineHeight: '1.55', letterSpacing: '0',      fontWeight: '400' }],
-        'body-sm':    ['14px', { lineHeight: '1.55', letterSpacing: '0',      fontWeight: '400' }],
-        'caption':    ['13px', { lineHeight: '1.4',  letterSpacing: '0',      fontWeight: '500' }],
-        'caption-uppercase': ['12px', { lineHeight: '1.4', letterSpacing: '1.5px', fontWeight: '600' }],
-        'code':       ['14px', { lineHeight: '1.55', letterSpacing: '0',      fontWeight: '400' }],
-        'button':     ['14px', { lineHeight: '1',    letterSpacing: '0',      fontWeight: '600' }],
-        'nav':        ['14px', { lineHeight: '1.4',  letterSpacing: '0',      fontWeight: '500' }],
+        'display-sm': ['32px', { lineHeight: '1.2', letterSpacing: '-1px', fontWeight: '700' }],
+        'title-lg': ['24px', { lineHeight: '1.3', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '600' }],
+        'title-sm': ['16px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '600' }],
+        stat: ['56px', { lineHeight: '1.0', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'body-md': ['16px', { lineHeight: '1.55', letterSpacing: '0', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.55', letterSpacing: '0', fontWeight: '400' }],
+        caption: ['13px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '500' }],
+        'caption-uppercase': [
+          '12px',
+          { lineHeight: '1.4', letterSpacing: '1.5px', fontWeight: '600' },
+        ],
+        code: ['14px', { lineHeight: '1.55', letterSpacing: '0', fontWeight: '400' }],
+        button: ['14px', { lineHeight: '1', letterSpacing: '0', fontWeight: '600' }],
+        nav: ['14px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '500' }],
       },
       borderRadius: {
         xs: '4px',
@@ -338,7 +367,9 @@ export default config;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
@@ -386,6 +417,7 @@ git commit -m "feat: configure Tailwind with DESIGN.md tokens"
 ## Task 3: Vitest + React Testing Library setup
 
 **Files:**
+
 - Create: `vitest.config.ts`, `src/test/setup.ts`
 - Modify: `package.json`, `tsconfig.json` (include test setup)
 
@@ -471,6 +503,7 @@ git commit -m "chore: configure Vitest + React Testing Library"
 ## Task 4: ESLint + Prettier
 
 **Files:**
+
 - Create: `eslint.config.js`, `.prettierrc.json`, `.prettierignore`
 - Modify: `package.json`
 
@@ -579,6 +612,7 @@ git commit -m "chore: configure ESLint flat config + Prettier"
 ## Task 5: i18n types + locale strings
 
 **Files:**
+
 - Create: `src/i18n/I18nContext.types.ts`, `src/i18n/pt.ts`, `src/i18n/en.ts`
 
 - [ ] **Step 1: Create `src/i18n/I18nContext.types.ts`**
@@ -672,10 +706,10 @@ export const en: Translations = {
   },
   sections: {
     experience: { heading: 'Experience', eyebrow: 'Where I ship' },
-    projects:   { heading: 'Projects',   eyebrow: 'Selected work' },
-    skills:     { heading: 'Stack',      eyebrow: 'Daily tools' },
-    stats:      { heading: 'By the numbers', eyebrow: 'Impact, measured' },
-    contact:    {
+    projects: { heading: 'Projects', eyebrow: 'Selected work' },
+    skills: { heading: 'Stack', eyebrow: 'Daily tools' },
+    stats: { heading: 'By the numbers', eyebrow: 'Impact, measured' },
+    contact: {
       heading: "Let's talk",
       eyebrow: 'Open to backend / staff-track roles',
       cta: 'Email me',
@@ -721,10 +755,10 @@ export const pt: Translations = {
   },
   sections: {
     experience: { heading: 'Experiência', eyebrow: 'Onde entrego' },
-    projects:   { heading: 'Projetos',    eyebrow: 'Trabalhos selecionados' },
-    skills:     { heading: 'Stack',       eyebrow: 'Ferramentas do dia a dia' },
-    stats:      { heading: 'Em números',  eyebrow: 'Impacto, medido' },
-    contact:    {
+    projects: { heading: 'Projetos', eyebrow: 'Trabalhos selecionados' },
+    skills: { heading: 'Stack', eyebrow: 'Ferramentas do dia a dia' },
+    stats: { heading: 'Em números', eyebrow: 'Impacto, medido' },
+    contact: {
       heading: 'Vamos conversar',
       eyebrow: 'Aberto a vagas backend / staff',
       cta: 'Me enviar e-mail',
@@ -764,6 +798,7 @@ git commit -m "feat(i18n): add locale types and PT/EN translation strings"
 ## Task 6: I18nContext (TDD)
 
 **Files:**
+
 - Create: `src/i18n/I18nContext.tsx`, `src/i18n/I18nContext.test.tsx`
 
 - [ ] **Step 1: Write failing test `src/i18n/I18nContext.test.tsx`**
@@ -925,6 +960,7 @@ git commit -m "feat(i18n): add I18nProvider with localStorage + navigator fallba
 ## Task 7: Data types — Experience / Projects / Skills
 
 **Files:**
+
 - Create: `src/data/experience/experience.types.ts`, `src/data/projects/projects.types.ts`, `src/data/skills/skills.types.ts`
 
 - [ ] **Step 1: Create `src/data/experience/experience.types.ts`**
@@ -1019,6 +1055,7 @@ git commit -m "feat(data): add Experience, Project, and Skill domain types"
 ## Task 8: Data content from resume
 
 **Files:**
+
 - Create: `src/data/experience/experience.ts`, `src/data/projects/projects.ts`, `src/data/skills/skills.ts`
 
 - [ ] **Step 1: Create `src/data/experience/experience.ts`**
@@ -1267,6 +1304,7 @@ git commit -m "feat(data): populate experience, projects, and skills from resume
 ## Task 9: Data integrity tests
 
 **Files:**
+
 - Create: `src/data/experience/experience.test.ts`, `src/data/projects/projects.test.ts`, `src/data/skills/skills.test.ts`
 
 - [ ] **Step 1: Write failing test `src/data/experience/experience.test.ts`**
@@ -1285,13 +1323,16 @@ describe('experiences', () => {
     expect(exp.title.en).not.toBe('');
   });
 
-  it.each(experiences)('record "$id" should have at least one bullet localized in pt + en', (exp) => {
-    expect(exp.bullets.length).toBeGreaterThan(0);
-    for (const bullet of exp.bullets) {
-      expect(bullet.pt).not.toBe('');
-      expect(bullet.en).not.toBe('');
+  it.each(experiences)(
+    'record "$id" should have at least one bullet localized in pt + en',
+    (exp) => {
+      expect(exp.bullets.length).toBeGreaterThan(0);
+      for (const bullet of exp.bullets) {
+        expect(bullet.pt).not.toBe('');
+        expect(bullet.en).not.toBe('');
+      }
     }
-  });
+  );
 
   it.each(experiences)('record "$id" should have a non-empty stack', (exp) => {
     expect(exp.stack.length).toBeGreaterThan(0);
@@ -1334,12 +1375,15 @@ describe('projects', () => {
     expect(project.stack.length).toBeGreaterThan(0);
   });
 
-  it.each(projects)('project "$id" impact, when present, must include both pt + en metric and a value', (project) => {
-    if (project.impact === null) return;
-    expect(project.impact.value).not.toBe('');
-    expect(project.impact.metric.pt).not.toBe('');
-    expect(project.impact.metric.en).not.toBe('');
-  });
+  it.each(projects)(
+    'project "$id" impact, when present, must include both pt + en metric and a value',
+    (project) => {
+      if (project.impact === null) return;
+      expect(project.impact.value).not.toBe('');
+      expect(project.impact.metric.pt).not.toBe('');
+      expect(project.impact.metric.en).not.toBe('');
+    }
+  );
 });
 ```
 
@@ -1389,6 +1433,7 @@ git commit -m "test(data): assert i18n + structural integrity for experience/pro
 ## Task 10: Button primitive (TDD)
 
 **Files:**
+
 - Create: `src/components/ui/Button/Button.tsx`, `src/components/ui/Button/Button.types.ts`, `src/components/ui/Button/Button.test.tsx`
 
 - [ ] **Step 1: Create `src/components/ui/Button/Button.types.ts`**
@@ -1539,6 +1584,7 @@ git commit -m "feat(ui): add Button primitive with primary/secondary/text/icon v
 ## Task 11: Card primitive
 
 **Files:**
+
 - Create: `src/components/ui/Card/Card.tsx`, `src/components/ui/Card/Card.types.ts`, `src/components/ui/Card/Card.test.tsx`
 
 - [ ] **Step 1: Create `src/components/ui/Card/Card.types.ts`**
@@ -1647,6 +1693,7 @@ git commit -m "feat(ui): add Card primitive with dark/yellow/elevated/code-windo
 ## Task 12: Badge primitive
 
 **Files:**
+
 - Create: `src/components/ui/Badge/Badge.tsx`, `src/components/ui/Badge/Badge.types.ts`, `src/components/ui/Badge/Badge.test.tsx`
 
 - [ ] **Step 1: Create `src/components/ui/Badge/Badge.types.ts`**
@@ -1739,6 +1786,7 @@ git commit -m "feat(ui): add Badge primitive with dark/yellow variants"
 ## Task 13: StatCallout primitive
 
 **Files:**
+
 - Create: `src/components/ui/StatCallout/StatCallout.tsx`, `src/components/ui/StatCallout/StatCallout.types.ts`, `src/components/ui/StatCallout/StatCallout.test.tsx`
 
 - [ ] **Step 1: Create `src/components/ui/StatCallout/StatCallout.types.ts`**
@@ -1824,6 +1872,7 @@ git commit -m "feat(ui): add StatCallout primitive with yellow/white emphasis"
 ## Task 14: TopNav with locale toggle
 
 **Files:**
+
 - Create: `src/components/layout/TopNav/TopNav.tsx`, `src/components/layout/TopNav/TopNav.types.ts`, `src/components/layout/TopNav/TopNav.test.tsx`
 
 - [ ] **Step 1: Create `src/components/layout/TopNav/TopNav.types.ts`**
@@ -1959,6 +2008,7 @@ git commit -m "feat(layout): add TopNav with locale toggle and primary CTA"
 ## Task 15: Hero section
 
 **Files:**
+
 - Create: `src/components/sections/Hero/Hero.tsx`, `src/components/sections/Hero/Hero.test.tsx`
 
 - [ ] **Step 1: Write failing test `src/components/sections/Hero/Hero.test.tsx`**
@@ -2069,6 +2119,7 @@ git commit -m "feat(section): add Hero with title, CTAs, and code-window aside"
 ## Task 16: Stats section
 
 **Files:**
+
 - Create: `src/components/sections/Stats/Stats.tsx`, `src/components/sections/Stats/stats-data.ts`, `src/components/sections/Stats/Stats.test.tsx`
 
 - [ ] **Step 1: Create `src/components/sections/Stats/stats-data.ts`**
@@ -2100,7 +2151,10 @@ export const statItems: readonly StatItem[] = [
   },
   {
     value: '2º',
-    label: { pt: 'Lugar nacional Desafio Projetos 2025', en: 'National place — Desafio Projetos 2025' },
+    label: {
+      pt: 'Lugar nacional Desafio Projetos 2025',
+      en: 'National place — Desafio Projetos 2025',
+    },
   },
   {
     value: '2.5+',
@@ -2199,6 +2253,7 @@ git commit -m "feat(section): add Stats band with measured-impact callouts"
 ## Task 17: Experience section
 
 **Files:**
+
 - Create: `src/components/sections/Experience/Experience.tsx`, `src/components/sections/Experience/ExperienceCard.tsx`, `src/components/sections/Experience/ExperienceCard.types.ts`, `src/components/sections/Experience/Experience.test.tsx`
 
 - [ ] **Step 1: Create `ExperienceCard.types.ts`**
@@ -2350,6 +2405,7 @@ git commit -m "feat(section): add Experience with localized timeline cards"
 ## Task 18: Projects section
 
 **Files:**
+
 - Create: `src/components/sections/Projects/Projects.tsx`, `src/components/sections/Projects/ProjectCard.tsx`, `src/components/sections/Projects/ProjectCard.types.ts`, `src/components/sections/Projects/Projects.test.tsx`
 
 - [ ] **Step 1: Create `ProjectCard.types.ts`**
@@ -2507,6 +2563,7 @@ git commit -m "feat(section): add Projects with impact callouts and stack badges
 ## Task 19: Skills section
 
 **Files:**
+
 - Create: `src/components/sections/Skills/Skills.tsx`, `src/components/sections/Skills/SkillGroup.tsx`, `src/components/sections/Skills/SkillGroup.types.ts`, `src/components/sections/Skills/Skills.test.tsx`
 
 - [ ] **Step 1: Create `SkillGroup.types.ts`**
@@ -2636,6 +2693,7 @@ git commit -m "feat(section): add Skills section with grouped tech badges"
 ## Task 20: Contact section
 
 **Files:**
+
 - Create: `src/components/sections/Contact/Contact.tsx`, `src/components/sections/Contact/contact-data.ts`, `src/components/sections/Contact/Contact.test.tsx`
 
 - [ ] **Step 1: Create `contact-data.ts`**
@@ -2647,9 +2705,9 @@ export interface ContactLink {
 }
 
 export const contactLinks: readonly ContactLink[] = [
-  { id: 'email',    href: 'mailto:danillo.boing@billor.us' },
+  { id: 'email', href: 'mailto:danillo.boing@billor.us' },
   { id: 'linkedin', href: 'https://linkedin.com/in/danilloboing' },
-  { id: 'github',   href: 'https://github.com/danilloboing' },
+  { id: 'github', href: 'https://github.com/danilloboing' },
 ];
 ```
 
@@ -2759,6 +2817,7 @@ git commit -m "feat(section): add Contact CTA band with email, LinkedIn, GitHub"
 ## Task 21: Footer
 
 **Files:**
+
 - Create: `src/components/layout/Footer/Footer.tsx`, `src/components/layout/Footer/Footer.test.tsx`
 
 - [ ] **Step 1: Write failing test `Footer.test.tsx`**
@@ -2843,6 +2902,7 @@ git commit -m "feat(layout): add Footer with copyright and source link"
 ## Task 22: App composition
 
 **Files:**
+
 - Modify: `src/App.tsx`, `src/App.test.tsx`
 
 - [ ] **Step 1: Replace `src/App.test.tsx`**
@@ -2939,6 +2999,7 @@ git commit -m "feat: compose full SPA with provider, nav, sections, and footer"
 ## Task 23: Resume PDF + Vercel config
 
 **Files:**
+
 - Create: `public/resume.pdf` (copy of source PDF), `vercel.json`, `README.md`
 
 - [ ] **Step 1: Copy resume PDF**
@@ -3017,6 +3078,7 @@ git commit -m "chore: add resume PDF, Vercel config, and README"
 ## Task 24: Final hardening pass
 
 **Files:**
+
 - Modify: any file flagged below.
 
 - [ ] **Step 1: Run full check pipeline**

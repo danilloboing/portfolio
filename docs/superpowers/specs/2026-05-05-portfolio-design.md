@@ -18,19 +18,19 @@ Build a single-page portfolio that showcases professional experience, projects, 
 
 ## 3. Stack Decisions
 
-| Concern | Choice | Rationale |
-|---|---|---|
-| Bundler / dev server | Vite | Fast HMR, zero-config TS, small output. |
-| UI lib | React 18 | Standard, ecosystem, user familiarity. |
-| Language | TypeScript (strict) | Type safety, project standard. |
-| Styling | Tailwind CSS v3 | Token mapping from DESIGN.md, utility velocity, tiny prod CSS. |
-| i18n | Custom Context API (no library) | 2 locales, fixed string set; lib = overkill + bundle. |
-| Routing | None — anchor scroll | SPA scroll matches design (vertical bands). |
-| Testing | Vitest + React Testing Library | Vite-native, Jest-compatible API. |
-| Lint | ESLint flat config + jsx-a11y + react-hooks | Standard frontend hygiene. |
-| Format | Prettier | Standard. |
-| Fonts | `@fontsource-variable/inter` + JetBrains Mono | Self-hosted, no FOIT, no third-party runtime. |
-| Hosting | Vercel | Zero-config Vite detect, free, SPA-friendly, preview deploys per PR. |
+| Concern              | Choice                                        | Rationale                                                            |
+| -------------------- | --------------------------------------------- | -------------------------------------------------------------------- |
+| Bundler / dev server | Vite                                          | Fast HMR, zero-config TS, small output.                              |
+| UI lib               | React 18                                      | Standard, ecosystem, user familiarity.                               |
+| Language             | TypeScript (strict)                           | Type safety, project standard.                                       |
+| Styling              | Tailwind CSS v3                               | Token mapping from DESIGN.md, utility velocity, tiny prod CSS.       |
+| i18n                 | Custom Context API (no library)               | 2 locales, fixed string set; lib = overkill + bundle.                |
+| Routing              | None — anchor scroll                          | SPA scroll matches design (vertical bands).                          |
+| Testing              | Vitest + React Testing Library                | Vite-native, Jest-compatible API.                                    |
+| Lint                 | ESLint flat config + jsx-a11y + react-hooks   | Standard frontend hygiene.                                           |
+| Format               | Prettier                                      | Standard.                                                            |
+| Fonts                | `@fontsource-variable/inter` + JetBrains Mono | Self-hosted, no FOIT, no third-party runtime.                        |
+| Hosting              | Vercel                                        | Zero-config Vite detect, free, SPA-friendly, preview deploys per PR. |
 
 ## 4. Sections (Single-Page Scroll)
 
@@ -126,8 +126,8 @@ export interface Experience {
   company: string;
   companyMeta: LocalizedString;
   location: LocalizedString;
-  startDate: string;            // ISO YYYY-MM
-  endDate: string | null;       // null = present
+  startDate: string; // ISO YYYY-MM
+  endDate: string | null; // null = present
   bullets: LocalizedString[];
   stack: string[];
 }
@@ -143,7 +143,7 @@ export type ProjectStatus = 'in-production' | 'in-development' | 'archived';
 
 export interface ProjectImpact {
   metric: LocalizedString;
-  value: string;                // "10–15pp", "33→22%"
+  value: string; // "10–15pp", "33→22%"
 }
 
 export interface ProjectLink {
@@ -174,12 +174,7 @@ export interface Project {
 // data/skills/skills.types.ts
 import type { LocalizedString } from '../experience/experience.types';
 
-export type SkillCategory =
-  | 'backend'
-  | 'frontend'
-  | 'databases'
-  | 'devops'
-  | 'testing';
+export type SkillCategory = 'backend' | 'frontend' | 'databases' | 'devops' | 'testing';
 
 export interface Skill {
   name: string;
@@ -205,14 +200,20 @@ Custom Context API. Two locales: `pt` and `en`. Strings split into:
 export type Locale = 'pt' | 'en';
 
 export interface Translations {
-  nav: { experience: string; projects: string; skills: string; contact: string; getInTouch: string };
+  nav: {
+    experience: string;
+    projects: string;
+    skills: string;
+    contact: string;
+    getInTouch: string;
+  };
   hero: { title: string; subtitle: string; ctaPrimary: string; ctaSecondary: string };
   sections: {
     experience: { heading: string; eyebrow: string };
-    projects:   { heading: string; eyebrow: string };
-    skills:     { heading: string; eyebrow: string };
-    stats:      { heading: string; eyebrow: string };
-    contact:    { heading: string; eyebrow: string; cta: string };
+    projects: { heading: string; eyebrow: string };
+    skills: { heading: string; eyebrow: string };
+    stats: { heading: string; eyebrow: string };
+    contact: { heading: string; eyebrow: string; cta: string };
   };
   meta: { present: string; soloProject: string; downloadResume: string; inProduction: string };
   footer: { rights: string; sourceCode: string };
@@ -226,12 +227,13 @@ export interface I18nContextValue {
 ```
 
 **Locale resolution order on first load:**
+
 1. `localStorage.getItem('portfolio.locale')` if valid.
 2. `navigator.language.startsWith('pt')` → `'pt'`, else `'en'`.
 
 Persisted on every change. `<html lang>` updates with locale.
 
-**Toggle UI:** single button in TopNav showing the *other* locale (e.g. shows "PT" when current is `en`). Click swaps.
+**Toggle UI:** single button in TopNav showing the _other_ locale (e.g. shows "PT" when current is `en`). Click swaps.
 
 ## 8. Design Tokens
 
@@ -251,27 +253,31 @@ Inter loaded via `@fontsource-variable/inter` (variable axis 100–900). JetBrai
 ## 9. UI Primitives
 
 ### Button
+
 Variants: `primary` (yellow bg / black text), `secondary` (surface-card / ink), `text` (transparent / underline), `icon` (36px circular). Sizes: `sm` (32px) / `md` (40px). Renders as `<button>` by default; `asLink + href` renders `<a>`.
 
 ### Card
+
 Variants: `dark` (surface-card), `yellow` (primary fill, black ink), `elevated` (surface-elevated nested), `code-window` (surface-card + mono interior). Padding: `lg` (24px) / `xl` (32px).
 
 ### Badge
+
 Variants: `dark` (surface-card pill, ink) / `yellow` (primary pill, on-primary). Optional `uppercase` flag for caption-uppercase styling.
 
 ### StatCallout
+
 Big yellow number (typography `stat`, 56px / 700 / -1.5px) over small label (typography `caption-uppercase`). Variant `emphasis: white` swaps yellow → ink for muted contexts.
 
 ## 10. Stats Content
 
-| Value | Label PT | Label EN |
-|---|---|---|
-| `500+` | Caminhões na frota US | Trucks in active US fleet |
-| `200+` | Time multidisciplinar | Cross-functional team |
-| `~250` | Settlements semanais automatizados | Weekly settlements automated |
-| `10–15pp` | Redução custo combustível | Fuel cost reduction |
+| Value        | Label PT                             | Label EN                               |
+| ------------ | ------------------------------------ | -------------------------------------- |
+| `500+`       | Caminhões na frota US                | Trucks in active US fleet              |
+| `200+`       | Time multidisciplinar                | Cross-functional team                  |
+| `~250`       | Settlements semanais automatizados   | Weekly settlements automated           |
+| `10–15pp`    | Redução custo combustível            | Fuel cost reduction                    |
 | `2º` / `2nd` | Lugar nacional Desafio Projetos 2025 | National place — Desafio Projetos 2025 |
-| `2.5+` | Anos engenharia em produção | Years shipping production code |
+| `2.5+`       | Anos engenharia em produção          | Years shipping production code         |
 
 Source: resume + Fuel Optimizer impact metrics. All claims map to documented work.
 

@@ -34,7 +34,15 @@ const config: Config = {
         error: '#ef4444',
       },
       fontFamily: {
-        sans: ['"Inter Variable"', 'Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        sans: [
+          '"Inter Variable"',
+          'Inter',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI"',
+          'Roboto',
+          'sans-serif',
+        ],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       fontSize: {
@@ -49,7 +57,10 @@ const config: Config = {
         'body-md': ['16px', { lineHeight: '1.55', letterSpacing: '0', fontWeight: '400' }],
         'body-sm': ['14px', { lineHeight: '1.55', letterSpacing: '0', fontWeight: '400' }],
         caption: ['13px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '500' }],
-        'caption-uppercase': ['12px', { lineHeight: '1.4', letterSpacing: '1.5px', fontWeight: '600' }],
+        'caption-uppercase': [
+          '12px',
+          { lineHeight: '1.4', letterSpacing: '1.5px', fontWeight: '600' },
+        ],
         code: ['14px', { lineHeight: '1.55', letterSpacing: '0', fontWeight: '400' }],
         button: ['14px', { lineHeight: '1', letterSpacing: '0', fontWeight: '600' }],
         nav: ['14px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '500' }],
