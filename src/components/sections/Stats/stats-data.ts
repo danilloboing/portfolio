@@ -33,7 +33,7 @@ export const statItems: readonly StatItem[] = [
     },
   },
   {
-    value: '2.5+',
+    value: '3+',
     label: { pt: 'Anos enviando código em produção', en: 'Years shipping production code' },
   },
 ];
