@@ -1,7 +1,51 @@
 import { Badge } from '@/components/ui/Badge/Badge';
 import { Card } from '@/components/ui/Card/Card';
 import { useI18n } from '@/i18n/I18nContext';
+import type { LocalizedString } from '@/data/experience/experience.types';
+import type { Project, ProjectNarrative } from '@/data/projects/projects.types';
+import type { Locale } from '@/i18n/I18nContext.types';
 import type { ProjectCardProps } from './ProjectCard.types';
+
+interface NarrativeBlockProps {
+  narrative: ProjectNarrative;
+  locale: Locale;
+  labels: { problem: string; solution: string; outcome: string };
+}
+
+function NarrativeBlock({ narrative, locale, labels }: NarrativeBlockProps): JSX.Element {
+  return (
+    <div className="flex flex-col gap-md">
+      <div className="flex flex-col gap-xxs">
+        <span className="text-caption-uppercase text-primary">{labels.problem}</span>
+        <p className="text-body-md text-body">{narrative.problem[locale]}</p>
+      </div>
+      <div className="flex flex-col gap-xxs">
+        <span className="text-caption-uppercase text-primary">{labels.solution}</span>
+        <p className="text-body-md text-body">{narrative.solution[locale]}</p>
+      </div>
+      <div className="flex flex-col gap-xxs">
+        <span className="text-caption-uppercase text-primary">{labels.outcome}</span>
+        <p className="text-body-md text-body">{narrative.outcomeHeadline[locale]}</p>
+      </div>
+    </div>
+  );
+}
+
+interface BulletsBlockProps {
+  bullets: Project['bullets'];
+  locale: Locale;
+}
+
+function BulletsBlock({ bullets, locale }: BulletsBlockProps): JSX.Element | null {
+  if (bullets === null) return null;
+  return (
+    <ul className="flex flex-col gap-sm text-body-md text-body list-disc pl-lg marker:text-primary">
+      {bullets.map((bullet: LocalizedString) => (
+        <li key={bullet.en}>{bullet[locale]}</li>
+      ))}
+    </ul>
+  );
+}
 
 export function ProjectCard({ project }: ProjectCardProps): JSX.Element {
   const { locale, t } = useI18n();
@@ -20,11 +64,19 @@ export function ProjectCard({ project }: ProjectCardProps): JSX.Element {
 
       <p className="text-body-md text-body">{project.description[locale]}</p>
 
-      <ul className="flex flex-col gap-sm text-body-md text-body list-disc pl-lg marker:text-primary">
-        {project.bullets.map((bullet) => (
-          <li key={bullet.en}>{bullet[locale]}</li>
-        ))}
-      </ul>
+      {project.narrative ? (
+        <NarrativeBlock
+          narrative={project.narrative}
+          locale={locale}
+          labels={{
+            problem: t.projectNarrative.problem,
+            solution: t.projectNarrative.solution,
+            outcome: t.projectNarrative.outcome,
+          }}
+        />
+      ) : (
+        <BulletsBlock bullets={project.bullets} locale={locale} />
+      )}
 
       {project.impact && (
         <aside className="bg-surface-elevated rounded-md p-md flex flex-col gap-xs">

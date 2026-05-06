@@ -12,12 +12,19 @@ export interface ProjectLink {
   href: string;
 }
 
+export interface ProjectNarrative {
+  problem: LocalizedString;
+  solution: LocalizedString;
+  outcomeHeadline: LocalizedString;
+}
+
 export interface Project {
   id: string;
   name: string;
   tagline: LocalizedString;
   description: LocalizedString;
-  bullets: LocalizedString[];
+  bullets: LocalizedString[] | null;
+  narrative: ProjectNarrative | null;
   context: LocalizedString;
   status: ProjectStatus;
   period: string;
