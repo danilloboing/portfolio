@@ -20,7 +20,7 @@ export function Experience(): JSX.Element {
             {t.sections.experience.heading}
           </h2>
         </header>
-        <div className="grid gap-lg lg:grid-cols-2">
+        <div className="flex flex-col gap-lg">
           {experiences.map((experience) => (
             <ExperienceCard key={experience.id} experience={experience} />
           ))}

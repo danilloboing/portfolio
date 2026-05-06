@@ -5,15 +5,22 @@ export interface LocalizedString {
 
 export type ExperienceLevel = 'L1' | 'L2';
 
-export interface Experience {
-  id: string;
+export interface ExperienceRoleTier {
   level: ExperienceLevel;
   title: LocalizedString;
+  startDate: string;
+  endDate: string | null;
+  bullets: LocalizedString[];
+  isCurrent: boolean;
+}
+
+export interface Experience {
+  id: string;
   company: string;
   companyMeta: LocalizedString;
   location: LocalizedString;
   startDate: string;
   endDate: string | null;
-  bullets: LocalizedString[];
+  tiers: readonly ExperienceRoleTier[];
   stack: readonly string[];
 }
