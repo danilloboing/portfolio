@@ -21,7 +21,7 @@ function Shell(): JSX.Element {
   return (
     <>
       <TopNav links={links} />
-      <main id="main" className="flex flex-col">
+      <main id="main" className="flex flex-col pt-16">
         <Hero />
         <Stats />
         <Experience />

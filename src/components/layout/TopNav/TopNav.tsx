@@ -7,7 +7,7 @@ export function TopNav({ links }: TopNavProps): JSX.Element {
   const otherLocale = locale === 'pt' ? 'EN' : 'PT';
 
   return (
-    <header className="sticky top-0 z-40 h-16 bg-canvas/90 backdrop-blur border-b border-hairline">
+    <header className="fixed inset-x-0 top-0 z-40 h-16 bg-surface-card/90 backdrop-blur-md border-b border-hairline-strong">
       <nav
         className="mx-auto flex h-full max-w-content items-center justify-between px-lg"
         aria-label="Primary"

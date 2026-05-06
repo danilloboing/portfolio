@@ -7,7 +7,7 @@ export function Hero(): JSX.Element {
   return (
     <section
       id="hero"
-      className="bg-canvas border-b border-hairline px-lg py-section"
+      className="bg-canvas border-b border-hairline px-lg py-xxl"
       aria-labelledby="hero-title"
     >
       <div className="mx-auto max-w-content grid gap-xl md:grid-cols-12 items-center">

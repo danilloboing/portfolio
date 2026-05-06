@@ -14,10 +14,10 @@ export function Contact(): JSX.Element {
   return (
     <section
       id="contact"
-      className="bg-canvas px-lg py-section"
+      className="bg-canvas px-lg py-xxl"
       aria-labelledby="contact-heading"
     >
-      <div className="mx-auto max-w-content rounded-lg bg-primary text-on-yellow p-section flex flex-col gap-lg">
+      <div className="mx-auto max-w-content rounded-lg bg-primary text-on-yellow p-xxl flex flex-col gap-lg">
         <span className="text-caption-uppercase text-on-yellow/80">
           {t.sections.contact.eyebrow}
         </span>

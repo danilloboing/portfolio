@@ -8,7 +8,7 @@ export function Skills(): JSX.Element {
   return (
     <section
       id="skills"
-      className="bg-surface-soft border-b border-hairline px-lg py-section"
+      className="bg-surface-soft border-b border-hairline px-lg py-xxl"
       aria-labelledby="skills-heading"
     >
       <div className="mx-auto max-w-content flex flex-col gap-xl">

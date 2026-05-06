@@ -8,7 +8,7 @@ export function Stats(): JSX.Element {
   return (
     <section
       id="stats"
-      className="bg-canvas border-b border-hairline px-lg py-section"
+      className="bg-canvas border-b border-hairline px-lg py-xxl"
       aria-labelledby="stats-heading"
     >
       <div className="mx-auto max-w-content flex flex-col gap-xl">

@@ -8,7 +8,7 @@ export function Experience(): JSX.Element {
   return (
     <section
       id="experience"
-      className="bg-surface-soft border-b border-hairline px-lg py-section"
+      className="bg-surface-soft border-b border-hairline px-lg py-xxl"
       aria-labelledby="experience-heading"
     >
       <div className="mx-auto max-w-content flex flex-col gap-xl">
