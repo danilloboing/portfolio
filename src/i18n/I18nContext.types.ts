@@ -1,0 +1,63 @@
+export type Locale = 'pt' | 'en';
+
+export interface NavTranslations {
+  experience: string;
+  projects: string;
+  skills: string;
+  contact: string;
+  getInTouch: string;
+}
+
+export interface HeroTranslations {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  ctaPrimary: string;
+  ctaSecondary: string;
+}
+
+export interface SectionTranslations {
+  heading: string;
+  eyebrow: string;
+}
+
+export interface ContactSectionTranslations extends SectionTranslations {
+  cta: string;
+  emailLabel: string;
+  linkedinLabel: string;
+  githubLabel: string;
+}
+
+export interface MetaTranslations {
+  present: string;
+  soloProject: string;
+  downloadResume: string;
+  inProduction: string;
+  toggleLocale: string;
+}
+
+export interface FooterTranslations {
+  rights: string;
+  sourceCode: string;
+}
+
+export interface Translations {
+  nav: NavTranslations;
+  hero: HeroTranslations;
+  sections: {
+    experience: SectionTranslations;
+    projects: SectionTranslations;
+    skills: SectionTranslations;
+    stats: SectionTranslations;
+    contact: ContactSectionTranslations;
+  };
+  meta: MetaTranslations;
+  footer: FooterTranslations;
+}
+
+export interface I18nContextValue {
+  locale: Locale;
+  t: Translations;
+  setLocale: (locale: Locale) => void;
+  toggleLocale: () => void;
+}
