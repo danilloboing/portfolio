@@ -37,7 +37,7 @@ export function Hero(): JSX.Element {
         </div>
 
         <div className="md:col-span-5">
-          <VitalStatsCard name={t.vital.name} role={t.vital.role} rows={rows} />
+          <VitalStatsCard name={t.vital.name} subtitle={t.vital.role} rows={rows} />
         </div>
       </div>
     </section>

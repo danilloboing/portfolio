@@ -5,6 +5,6 @@ export interface VitalRow {
 
 export interface VitalStatsCardProps {
   name: string;
-  role: string;
+  subtitle: string;
   rows: readonly VitalRow[];
 }

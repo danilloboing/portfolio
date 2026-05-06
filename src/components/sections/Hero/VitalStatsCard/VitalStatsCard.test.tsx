@@ -12,7 +12,7 @@ const sampleRows = [
 describe('VitalStatsCard', () => {
   it('should render the name and role headers', () => {
     render(
-      <VitalStatsCard name="Danillo Boing" role="Software Engineer @ Billor" rows={sampleRows} />
+      <VitalStatsCard name="Danillo Boing" subtitle="Software Engineer @ Billor" rows={sampleRows} />
     );
     expect(screen.getByText('Danillo Boing')).toBeInTheDocument();
     expect(screen.getByText('Software Engineer @ Billor')).toBeInTheDocument();
@@ -20,7 +20,7 @@ describe('VitalStatsCard', () => {
 
   it('should render every row label and value', () => {
     render(
-      <VitalStatsCard name="Danillo Boing" role="Software Engineer @ Billor" rows={sampleRows} />
+      <VitalStatsCard name="Danillo Boing" subtitle="Software Engineer @ Billor" rows={sampleRows} />
     );
     for (const row of sampleRows) {
       expect(screen.getByText(row.label)).toBeInTheDocument();
@@ -30,7 +30,7 @@ describe('VitalStatsCard', () => {
 
   it('should render labels in muted caption-uppercase typography', () => {
     render(
-      <VitalStatsCard name="Danillo Boing" role="Software Engineer @ Billor" rows={sampleRows} />
+      <VitalStatsCard name="Danillo Boing" subtitle="Software Engineer @ Billor" rows={sampleRows} />
     );
     const label = screen.getByText('Location');
     expect(label.className).toMatch(/text-caption-uppercase/);
