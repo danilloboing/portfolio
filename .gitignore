@@ -10,3 +10,5 @@ coverage
 .eslintcache
 .vite
 *.tsbuildinfo
+src/**/*.js
+src/**/*.js.map

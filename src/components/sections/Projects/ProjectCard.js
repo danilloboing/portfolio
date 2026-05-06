@@ -1,9 +1,0 @@
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { Badge } from '@/components/ui/Badge/Badge';
-import { Card } from '@/components/ui/Card/Card';
-import { useI18n } from '@/i18n/I18nContext';
-export function ProjectCard({ project }) {
-    const { locale, t } = useI18n();
-    const statusLabel = project.status === 'in-production' ? t.meta.inProduction : project.status;
-    return (_jsxs(Card, { variant: "dark", padding: "xl", className: "flex flex-col gap-md", children: [_jsxs("header", { className: "flex flex-col gap-xxs", children: [_jsxs("div", { className: "flex items-center justify-between flex-wrap gap-sm", children: [_jsx("h3", { className: "text-title-lg text-ink", children: project.name }), _jsx("span", { className: "text-caption text-muted", children: project.period })] }), _jsx("span", { className: "text-body-sm text-body-strong", children: project.tagline[locale] }), _jsx("span", { className: "text-caption text-muted", children: project.context[locale] })] }), _jsx("p", { className: "text-body-md text-body", children: project.description[locale] }), _jsx("ul", { className: "flex flex-col gap-sm text-body-md text-body list-disc pl-lg marker:text-primary", children: project.bullets.map((bullet) => (_jsx("li", { children: bullet[locale] }, bullet.en))) }), project.impact && (_jsxs("aside", { className: "bg-surface-elevated rounded-md p-md flex flex-col gap-xs", children: [_jsx("span", { className: "text-stat text-primary leading-none", children: project.impact.value }), _jsx("span", { className: "text-body-sm text-body", children: project.impact.metric[locale] })] })), _jsxs("div", { className: "flex items-center justify-between flex-wrap gap-sm", children: [_jsx("div", { className: "flex flex-wrap gap-xs", children: project.stack.map((tech) => (_jsx(Badge, { variant: "dark", children: tech }, tech))) }), _jsx(Badge, { variant: "yellow", uppercase: true, children: statusLabel })] })] }));
-}
