@@ -62,6 +62,8 @@ export interface I18nContextValue {
   toggleLocale: () => void;
 }
 
+import type { ReactNode } from 'react';
+
 export interface I18nProviderProps {
-  children: import('react').ReactNode;
+  children: ReactNode;
 }

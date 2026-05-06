@@ -23,7 +23,7 @@ describe('Projects section', () => {
       </I18nProvider>
     );
     const fuel = projects.find((p) => p.id === 'fuel-optimizer');
-    if (!fuel || !fuel.impact) throw new Error('expected fuel-optimizer to expose impact');
+    if (!fuel?.impact) throw new Error('expected fuel-optimizer to expose impact');
     expect(screen.getByText(fuel.impact.value)).toBeInTheDocument();
   });
 });

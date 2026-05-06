@@ -85,7 +85,9 @@ describe('I18nProvider', () => {
       useI18n();
       return <div />;
     }
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {
+      // suppress noise from React error boundary trace
+    });
     expect(() => render(<Outside />)).toThrow(/I18nProvider/);
     consoleError.mockRestore();
   });
